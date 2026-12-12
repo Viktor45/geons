@@ -13,7 +13,7 @@ RUN set -eux; \
     CGO_ENABLED=0 GOOS="$TARGETOS" GOARCH="$TARGETARCH" \
     go build -trimpath -ldflags="-s -w" -o /out/geons .
 
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS certs
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS certs
 
 RUN apk -U upgrade && apk add --no-cache ca-certificates \
     && mkdir -p /app /data
